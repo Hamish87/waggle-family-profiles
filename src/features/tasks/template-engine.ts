@@ -3,7 +3,7 @@ import type { TaskTemplate, RecurringPattern, EnhancedTask, FamilyMember, TaskCa
 
 export class TemplateEngine {
   private templates: TaskTemplate[] = []
-  
+
   constructor() {
     this.initializeDefaultTemplates()
   }
@@ -174,7 +174,7 @@ export class TemplateEngine {
 
   // Task Creation from Templates
   createTaskFromTemplate(
-    templateId: string, 
+    templateId: string,
     overrides: Partial<EnhancedTask> = {},
     assignedTo?: string[]
   ): Partial<EnhancedTask> | null {

@@ -1,0 +1,7 @@
+# Cursor Rules
+
+## Plan Naming Convention
+- All plans should have a sequential number at the start of the name
+- Format: `001-plan-name`, `002-another-plan`, etc.
+- Use zero-padded three-digit numbers for proper sorting
+- Example: `001-user-authentication`, `002-dashboard-layout`, `003-payment-integration`

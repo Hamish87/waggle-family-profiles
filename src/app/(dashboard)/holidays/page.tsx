@@ -1,8 +1,22 @@
+import { ComingSoon } from "@/components/coming-soon"
+
 export default function HolidaysPage() {
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-semibold mb-2">Holidays</h1>
-      <p className="text-muted-foreground">Trip planner coming soon.</p>
-    </div>
+    <ComingSoon
+      title="Holiday & Travel Planner"
+      description="Plan family vacations, track holiday traditions, and create memorable experiences with intelligent trip planning and budget management."
+      expectedLaunch="Q3 2024"
+      features={[
+        "Trip itinerary planning",
+        "Budget tracking & splitting",
+        "Packing list generator",
+        "Activity recommendations",
+        "Weather & travel alerts",
+        "Photo & memory collection",
+        "Holiday tradition tracker",
+        "Family calendar integration"
+      ]}
+      showEmailSignup={false}
+    />
   )
 }

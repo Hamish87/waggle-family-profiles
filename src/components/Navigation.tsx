@@ -2,7 +2,13 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Menu, X, ChevronDown } from "lucide-react"
 import Link from "next/link"
 
 export function Navigation() {
@@ -16,6 +22,31 @@ export function Navigation() {
     }
   }
 
+  const primaryNavItems = [
+    { 
+      type: "button", 
+      label: "Features", 
+      action: () => scrollToSection("features") 
+    },
+    { 
+      type: "button", 
+      label: "AI Engine", 
+      action: () => scrollToSection("ai-engine") 
+    },
+    { 
+      type: "link", 
+      label: "Pricing", 
+      href: "/pricing" 
+    },
+  ]
+
+  const secondaryNavItems = [
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+    { label: "Help", href: "/help" },
+    { label: "Contact", href: "/contact" },
+  ]
+
   return (
     <header className="sticky top-0 z-50 border-b border-rose-200/80 bg-rose-50/80 backdrop-blur-lg">
       <div className="container mx-auto max-w-7xl px-4">
@@ -26,34 +57,68 @@ export function Navigation() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            <button
-              onClick={() => scrollToSection("features")}
-              className="text-sm text-stone-600 hover:text-teal-500 transition-colors"
-            >
-              Features
-            </button>
-            <button
-              onClick={() => scrollToSection("ai-engine")}
-              className="text-sm text-stone-600 hover:text-teal-500 transition-colors"
-            >
-              AI Engine
-            </button>
-            <Link href="/pricing" className="text-sm text-stone-600 hover:text-teal-500 transition-colors">
-              Pricing
-            </Link>
-            <Link href="/login" className="text-sm text-stone-600 hover:text-teal-500 transition-colors">
-              Login
-            </Link>
-            <Button asChild className="bg-teal-500 hover:bg-teal-600 text-white">
-              <Link href="/register">Get Started</Link>
-            </Button>
+          <nav className="hidden md:flex items-center gap-6">
+            {/* Primary Navigation Items */}
+            {primaryNavItems.map((item, index) => (
+              item.type === "button" ? (
+                <button
+                  key={index}
+                  onClick={item.action}
+                  className="relative text-sm font-medium text-stone-600 hover:text-teal-500 transition-all duration-200 hover:scale-105 px-3 py-2 rounded-md hover:bg-teal-50/50"
+                >
+                  {item.label}
+                </button>
+              ) : (
+                <Link
+                  key={index}
+                  href={item.href}
+                  className="relative text-sm font-medium text-stone-600 hover:text-teal-500 transition-all duration-200 hover:scale-105 px-3 py-2 rounded-md hover:bg-teal-50/50"
+                >
+                  {item.label}
+                </Link>
+              )
+            ))}
+
+            {/* Secondary Navigation Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-teal-500 transition-all duration-200 hover:scale-105 px-3 py-2 rounded-md hover:bg-teal-50/50">
+                  More
+                  <ChevronDown className="h-3 w-3" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 bg-white/95 backdrop-blur-lg border-rose-200">
+                {secondaryNavItems.map((item, index) => (
+                  <DropdownMenuItem key={index} asChild>
+                    <Link 
+                      href={item.href}
+                      className="flex items-center px-3 py-2 text-sm text-stone-600 hover:text-teal-500 hover:bg-teal-50/50 transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Auth Navigation */}
+            <div className="flex items-center gap-3 ml-2 pl-3 border-l border-rose-200">
+              <Link 
+                href="/login" 
+                className="text-sm font-medium text-stone-600 hover:text-teal-500 transition-all duration-200 hover:scale-105 px-3 py-2 rounded-md hover:bg-teal-50/50"
+              >
+                Login
+              </Link>
+              <Button asChild className="bg-teal-500 hover:bg-teal-600 text-white shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105">
+                <Link href="/register">Get Started</Link>
+              </Button>
+            </div>
           </nav>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-stone-900"
+            className="md:hidden text-stone-900 p-2 rounded-md hover:bg-rose-100/50 transition-colors"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -62,27 +127,57 @@ export function Navigation() {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-rose-200 bg-rose-50/95 backdrop-blur-lg">
-            <nav className="flex flex-col gap-4 p-4">
-              <button
-                onClick={() => scrollToSection("features")}
-                className="block w-full text-left text-sm text-stone-600 hover:text-teal-500"
+            <nav className="flex flex-col gap-1 p-4">
+              {/* Primary Items */}
+              {primaryNavItems.map((item, index) => (
+                item.type === "button" ? (
+                  <button
+                    key={index}
+                    onClick={item.action}
+                    className="block w-full text-left text-sm font-medium text-stone-600 hover:text-teal-500 hover:bg-teal-50/50 px-3 py-3 rounded-md transition-colors"
+                  >
+                    {item.label}
+                  </button>
+                ) : (
+                  <Link
+                    key={index}
+                    href={item.href}
+                    className="block w-full text-left text-sm font-medium text-stone-600 hover:text-teal-500 hover:bg-teal-50/50 px-3 py-3 rounded-md transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              ))}
+
+              {/* Divider */}
+              <div className="border-t border-rose-200 my-2" />
+
+              {/* Secondary Items */}
+              {secondaryNavItems.map((item, index) => (
+                <Link
+                  key={index}
+                  href={item.href}
+                  className="block w-full text-left text-sm text-stone-600 hover:text-teal-500 hover:bg-teal-50/50 px-3 py-3 rounded-md transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              {/* Divider */}
+              <div className="border-t border-rose-200 my-2" />
+
+              {/* Auth Items */}
+              <Link
+                href="/login"
+                className="block w-full text-left text-sm font-medium text-stone-600 hover:text-teal-500 hover:bg-teal-50/50 px-3 py-3 rounded-md transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
               >
-                Features
-              </button>
-              <button
-                onClick={() => scrollToSection("ai-engine")}
-                className="block w-full text-left text-sm text-stone-600 hover:text-teal-500"
-              >
-                AI Engine
-              </button>
-              <Link href="/pricing" className="block w-full text-left text-sm text-stone-600 hover:text-teal-500">
-                Pricing
-              </Link>
-              <Link href="/login" className="block w-full text-left text-sm text-stone-600 hover:text-teal-500">
                 Login
               </Link>
-              <Button asChild className="w-full bg-teal-500 hover:bg-teal-600 text-white">
-                <Link href="/register">Get Started</Link>
+              <Button asChild className="w-full bg-teal-500 hover:bg-teal-600 text-white mt-2">
+                <Link href="/register" onClick={() => setMobileMenuOpen(false)}>Get Started</Link>
               </Button>
             </nav>
           </div>

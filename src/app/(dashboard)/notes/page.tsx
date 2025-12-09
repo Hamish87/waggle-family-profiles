@@ -1,8 +1,22 @@
+import { ComingSoon } from "@/components/coming-soon"
+
 export default function NotesPage() {
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-semibold mb-2">Notes</h1>
-      <p className="text-muted-foreground">Family bulletin board coming soon.</p>
-    </div>
+    <ComingSoon
+      title="Family Bulletin Board"
+      description="Share important family updates, create collaborative notes, and keep everyone in the loop with your digital family bulletin board."
+      expectedLaunch="Q1 2024"
+      features={[
+        "Shared family notes",
+        "Important announcements",
+        "Collaborative shopping lists",
+        "Photo & file sharing",
+        "Voice note recording",
+        "Priority message alerts",
+        "Note categories & tags",
+        "Family feed timeline"
+      ]}
+      showEmailSignup={false}
+    />
   )
 }
